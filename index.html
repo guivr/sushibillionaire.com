@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sushi Billionaire: Tycoon Game</title>
+<meta name="description" content="Fish, roll sushi by hand and grow a $1 billion business in a story with an ending. For iPhone and iPad.">
+<link rel="canonical" href="https://sushibillionaire.com/">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#164566">
+<meta name="apple-itunes-app" content="app-id=6849463252">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sushibillionaire.com/">
+<meta property="og:title" content="Sushi Billionaire: Tycoon Game">
+<meta property="og:description" content="Fish, roll sushi by hand and grow a $1 billion business in a story with an ending.">
+<meta property="og:image" content="https://sushibillionaire.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --ink: #27190f; --cream: #fff1d1; --navy: #164566; --deep: #0f3350; --gold: #ffbd23;
+    --round: "Arial Rounded MT Bold", ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", Nunito, "Trebuchet MS", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--navy); color: var(--cream); font: 700 18px/1.5 var(--round); -webkit-text-size-adjust: 100%; }
+  img { display: block; max-width: 100%; }
+
+  .hero { position: relative; height: 100svh; min-height: 540px; max-height: 1100px; overflow: hidden; background: #1583a6; }
+  .hero .scene, .hero .scene img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero .scene img { object-fit: cover; object-position: left center; }
+  .pitch { position: absolute; top: 50%; right: max(4vw, env(safe-area-inset-right)); width: min(42vw, 800px); transform: translateY(-45%); text-align: center; }
+  .pitch h1 { margin: 0; }
+  .pitch h1 img { width: 100%; height: auto; filter: drop-shadow(0 10px 14px rgb(9 32 52 / .45)); animation: bob 5s ease-in-out infinite; }
+  .pitch p { margin: 18px auto 26px; max-width: 24em; font-size: clamp(18px, 1.6vw, 29px); line-height: 1.35; color: #fff; text-shadow: 0 2px 0 rgb(9 32 52 / .75), 0 0 14px rgb(9 32 52 / .6); text-wrap: balance; }
+  @keyframes bob { 50% { transform: translateY(-8px) rotate(.6deg); } }
+
+  .get {
+    display: inline-block; padding: 17px 34px 19px; border: 3px solid var(--ink); border-radius: 22px;
+    background: linear-gradient(#ffe57d 0 41%, #ffc737 42%, #ffb01f); color: var(--ink);
+    font-size: 22px; line-height: 1.15; text-decoration: none; white-space: nowrap;
+    box-shadow: inset 0 2px 0 #fff2be, inset 0 -5px 0 #ed9121, 0 6px 0 #6b3a16, 0 13px 20px rgb(9 32 52 / .45);
+    transition: transform .09s, box-shadow .09s, filter .15s; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  }
+  .get:hover { filter: brightness(1.05); }
+  .get:active { transform: translateY(5px); box-shadow: inset 0 2px 0 #fff2be, inset 0 -3px 0 #ed9121, 0 1px 0 #6b3a16, 0 4px 8px rgb(9 32 52 / .45); }
+  .get:focus-visible, footer a:focus-visible, .shots:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+
+  /* The gold-rimmed navy arc under every store picture. */
+  .more { position: relative; margin-top: -34px; padding: 74px 0 56px; background: linear-gradient(var(--navy), var(--deep)); border-top: 5px solid var(--gold); border-radius: 50% 50% 0 0 / 46px 46px 0 0; }
+  .shots { list-style: none; margin: 0 auto; padding: 0 28px; max-width: 1320px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+  .shots img { width: 100%; height: auto; border-radius: 20px; border: 3px solid var(--ink); background: var(--deep); box-shadow: 0 8px 18px rgb(5 20 34 / .5); }
+
+  footer { padding: 26px 24px calc(34px + env(safe-area-inset-bottom)); background: var(--deep); text-align: center; font-size: 16px; }
+  footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; }
+  footer a { display: inline-block; padding: 10px 4px; color: var(--gold); text-underline-offset: 4px; }
+  footer p { margin: 8px 0 0; color: #b9cddb; font-size: 14px; }
+
+  @media (max-width: 999px) {
+    .shots { display: flex; gap: 16px; padding: 0 max(20px, env(safe-area-inset-left)) 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; }
+    .shots li { flex: 0 0 min(66vw, 280px); scroll-snap-align: start; }
+  }
+  @media (max-aspect-ratio: 1/1) {
+    .hero .scene img { object-position: center top; }
+    .pitch { top: auto; right: 0; bottom: 0; width: 100%; padding: 70px 20px 66px; transform: none; background: linear-gradient(transparent, rgb(15 51 80 / .82) 70%); }
+    .pitch h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .pitch p { margin: 0 auto 18px; font-size: 19px; }
+    .shots li:first-child { display: none; } /* It is already the big picture here. */
+  }
+  /* Tablets held upright: the button sits under the chef's smile, so the line of text goes. */
+  @media (max-aspect-ratio: 1/1) and (min-width: 600px) {
+    .hero { max-height: none; }
+    .hero .scene img { object-position: center 20%; }
+    .pitch p { display: none; }
+  }
+  @media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+    .hero { min-height: 340px; }
+    .pitch { width: min(42vw, 340px); }
+    .pitch p { margin: 8px auto 14px; font-size: 15px; }
+    .get { padding: 11px 22px 13px; font-size: 17px; border-radius: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pitch h1 img { animation: none; } .get { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <picture class="scene">
+      <source media="(max-aspect-ratio: 1/1)" srcset="img/hero-tall.webp">
+      <img src="img/hero-wide.webp" alt="A sushi restaurant built on a pier over a bright blue bay" fetchpriority="high">
+    </picture>
+    <div class="pitch">
+      <h1><img src="img/logo.webp" width="978" height="493" alt="Sushi Billionaire"></h1>
+      <p>Fish, roll sushi by hand and grow a $1 billion business.</p>
+      <a class="get" href="https://apps.apple.com/app/id6849463252">Get it on the App Store</a>
+    </div>
+  </section>
+
+  <section class="more" aria-label="Pictures from the game">
+    <ul class="shots" tabindex="0">
+      <li><img loading="lazy" width="640" height="1391" src="img/01-hero.webp" alt="Run your own sushi bar"></li>
+      <li><img loading="lazy" width="640" height="1391" src="img/02-expand.webp" alt="Expand your restaurant from 2 seats to 20"></li>
+      <li><img loading="lazy" width="640" height="1391" src="img/03-crew.webp" alt="Hire your dream crew: chef, fisherman and greeter"></li>
+      <li><img loading="lazy" width="640" height="1391" src="img/04-fleet.webp" alt="Hire a whole fishing fleet"></li>
+      <li><img loading="lazy" width="640" height="1391" src="img/05-staff.webp" alt="Level up your staff"></li>
+      <li><img loading="lazy" width="640" height="1391" src="img/06-boat-offer.webp" alt="Recruit epic boats"></li>
+      <li><img loading="lazy" width="640" height="1391" src="img/07-legendary-fish.webp" alt="Catch legendary fish"></li>
+      <li><img loading="lazy" width="640" height="1391" src="img/08-dusk.webp" alt="Build a sushi empire"></li>
+      <li><img loading="lazy" width="640" height="1391" src="img/09-sushi.webp" alt="Slice sushi by hand"></li>
+      <li><img loading="lazy" width="640" height="1391" src="img/10-dads-boat.webp" alt="Become a billionaire"></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <nav aria-label="Help and legal">
+    <a href="mailto:sushibillionaire@drawingsalive.com">Contact support</a>
+    <a href="https://guivr.github.io/sushi-billionaire-legal/privacy.html">Privacy policy</a>
+  </nav>
+  <p>© 2026 Optimistic Invent, LLC</p>
+</footer>
+</body>
+</html>
