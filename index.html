@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sushi Billionaire: Tycoon Game</title>
-<meta name="description" content="Fish, roll sushi by hand and grow a $1 billion business in a story with an ending. For iPhone and iPad.">
+<meta name="description" content="Fish, roll sushi by hand and grow a $1 billion business in a story with an ending. For iPhone, iPad and Android.">
 <link rel="canonical" href="https://sushibillionaire.com/">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
@@ -34,16 +34,15 @@
   .pitch p { margin: 18px auto 26px; max-width: 24em; font-size: clamp(18px, 1.6vw, 29px); line-height: 1.35; color: #fff; text-shadow: 0 2px 0 rgb(9 32 52 / .75), 0 0 14px rgb(9 32 52 / .6); text-wrap: balance; }
   @keyframes bob { 50% { transform: translateY(-8px) rotate(.6deg); } }
 
-  .get {
-    display: inline-block; padding: 17px 34px 19px; border: 3px solid var(--ink); border-radius: 22px;
-    background: linear-gradient(#ffe57d 0 41%, #ffc737 42%, #ffb01f); color: var(--ink);
-    font-size: 22px; line-height: 1.15; text-decoration: none; white-space: nowrap;
-    box-shadow: inset 0 2px 0 #fff2be, inset 0 -5px 0 #ed9121, 0 6px 0 #6b3a16, 0 13px 20px rgb(9 32 52 / .45);
-    transition: transform .09s, box-shadow .09s, filter .15s; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-  }
-  .get:hover { filter: brightness(1.05); }
-  .get:active { transform: translateY(5px); box-shadow: inset 0 2px 0 #fff2be, inset 0 -3px 0 #ed9121, 0 1px 0 #6b3a16, 0 4px 8px rgb(9 32 52 / .45); }
-  .get:focus-visible, footer a:focus-visible, .shots:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+  /* Official store badges: same height, App Store first, artwork untouched. No shadows, filters or motion on them.
+     Google's file has its clear space (a quarter of the badge height) built in, so it is pulled back by that much. */
+  .stores { --h: clamp(40px, 6vw, 60px); display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--h) / 4); }
+  .stores a { display: block; height: var(--h); border-radius: calc(var(--h) / 6); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .stores a:active { transform: translateY(2px); }
+  .stores img { max-width: none; width: auto; height: 100%; }
+  .stores .play { width: calc(var(--h) * 3.375); }
+  .stores .play img { height: 150%; margin: calc(var(--h) / -4); }
+  .stores a:focus-visible, footer a:focus-visible, .shots:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
 
   /* The gold-rimmed navy arc under every store picture. */
   .more { position: relative; margin-top: -34px; padding: 74px 0 56px; background: linear-gradient(var(--navy), var(--deep)); border-top: 5px solid var(--gold); border-radius: 50% 50% 0 0 / 46px 46px 0 0; }
@@ -54,6 +53,7 @@
   footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; }
   footer a { display: inline-block; padding: 10px 4px; color: var(--gold); text-underline-offset: 4px; }
   footer p { margin: 8px 0 0; color: #b9cddb; font-size: 14px; }
+  footer .marks { margin: 6px auto 0; max-width: 60em; font-size: 12px; font-weight: 400; text-wrap: balance; }
 
   @media (max-width: 999px) {
     .shots { display: flex; gap: 16px; padding: 0 max(20px, env(safe-area-inset-left)) 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; }
@@ -64,6 +64,7 @@
     .pitch { top: auto; right: 0; bottom: 0; width: 100%; padding: 70px 20px 66px; transform: none; background: linear-gradient(transparent, rgb(15 51 80 / .82) 70%); }
     .pitch h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .pitch p { margin: 0 auto 18px; font-size: 19px; }
+    .stores { --h: clamp(40px, calc((100vw - 40px) * .15), 60px); }
     .shots li:first-child { display: none; } /* It is already the big picture here. */
   }
   /* Tablets held upright: the button sits under the chef's smile, so the line of text goes. */
@@ -76,9 +77,9 @@
     .hero { min-height: 340px; }
     .pitch { width: min(42vw, 340px); }
     .pitch p { margin: 8px auto 14px; font-size: 15px; }
-    .get { padding: 11px 22px 13px; font-size: 17px; border-radius: 17px; }
+    .stores { --h: clamp(40px, 6vw, 48px); }
   }
-  @media (prefers-reduced-motion: reduce) { .pitch h1 img { animation: none; } .get { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .pitch h1 img { animation: none; } }
 </style>
 </head>
 <body>
@@ -91,7 +92,10 @@
     <div class="pitch">
       <h1><img src="img/logo.webp" width="978" height="493" alt="Sushi Billionaire"></h1>
       <p>Fish, roll sushi by hand and grow a $1 billion business.</p>
-      <a class="get" href="https://apps.apple.com/app/id6849463252">Get it on the App Store</a>
+      <div class="stores">
+        <a href="https://apps.apple.com/app/id6849463252"><img src="img/app-store.svg" width="120" height="40" alt="Download on the App Store"></a>
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.sushibillionaire"><img src="img/google-play.svg" width="155" height="60" alt="Get it on Google Play"></a>
+      </div>
     </div>
   </section>
 
@@ -116,6 +120,7 @@
     <a href="https://guivr.github.io/sushi-billionaire-legal/privacy.html">Privacy policy</a>
   </nav>
   <p>© 2026 Optimistic Invent, LLC</p>
+  <p class="marks">Apple and the Apple Logo are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </footer>
 </body>
 </html>
