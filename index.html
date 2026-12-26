@@ -37,11 +37,12 @@
   /* Official store badges: same height, App Store first, artwork untouched. No shadows, filters or motion on them.
      Google's file has its clear space (a quarter of the badge height) built in, so it is pulled back by that much. */
   .stores { --h: clamp(40px, 6vw, 60px); display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--h) / 4); }
-  .stores a { display: block; height: var(--h); border-radius: calc(var(--h) / 6); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .stores a { display: flow-root; height: var(--h); border-radius: calc(var(--h) / 6); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   .stores a:active { transform: translateY(2px); }
-  .stores img { max-width: none; width: auto; height: 100%; }
+  .stores a img { max-width: none; width: auto; height: 100%; }
   .stores .play { width: calc(var(--h) * 3.375); }
   .stores .play img { height: 150%; margin: calc(var(--h) / -4); }
+  .qr { display: none; }
   .stores a:focus-visible, footer a:focus-visible, .shots:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
 
   /* The gold-rimmed navy arc under every store picture. */
@@ -79,6 +80,12 @@
     .pitch p { margin: 8px auto 14px; font-size: 15px; }
     .stores { --h: clamp(40px, 6vw, 48px); }
   }
+  /* Codes to scan, only on a computer with room for them. 135px is 3px per square, which keeps them sharp. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 1000px) and (min-height: 700px) and (min-aspect-ratio: 1/1) {
+    .pitch { width: min(42vw, 800px, calc(198svh - 900px)); transform: translateY(-50%); }
+    .pitch p { text-shadow: 0 2px 0 rgb(9 32 52 / .85), 0 0 5px rgb(9 32 52 / .9), 0 0 16px rgb(9 32 52 / .8); }
+    .qr { display: block; box-sizing: content-box; width: 135px; height: 135px; margin: 20px auto 0; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 8px 18px rgb(5 20 34 / .5); }
+  }
   @media (prefers-reduced-motion: reduce) { .pitch h1 img { animation: none; } }
 </style>
 </head>
@@ -93,8 +100,14 @@
       <h1><img src="img/logo.webp" width="978" height="493" alt="Sushi Billionaire"></h1>
       <p>Fish, roll sushi by hand and grow a $1 billion business.</p>
       <div class="stores">
-        <a href="https://apps.apple.com/app/id6849463252"><img src="img/app-store.svg" width="120" height="40" alt="Download on the App Store"></a>
-        <a class="play" href="https://play.google.com/store/apps/details?id=com.sushibillionaire"><img src="img/google-play.svg" width="155" height="60" alt="Get it on Google Play"></a>
+        <div>
+          <a href="https://apps.apple.com/app/id6849463252"><img src="img/app-store.svg" width="120" height="40" alt="Download on the App Store"></a>
+          <img class="qr" loading="lazy" width="135" height="135" src="img/qr-app-store.svg" alt="QR code for the App Store page">
+        </div>
+        <div>
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.sushibillionaire"><img src="img/google-play.svg" width="155" height="60" alt="Get it on Google Play"></a>
+          <img class="qr" loading="lazy" width="135" height="135" src="img/qr-google-play.svg" alt="QR code for the Google Play page">
+        </div>
       </div>
     </div>
   </section>
