@@ -31,7 +31,14 @@
   .pitch { position: absolute; top: 50%; right: max(4vw, env(safe-area-inset-right)); width: min(42vw, 800px); transform: translateY(-45%); text-align: center; }
   .pitch h1 { margin: 0; }
   .pitch h1 img { width: 100%; height: auto; filter: drop-shadow(0 10px 14px rgb(9 32 52 / .45)); animation: bob 5s ease-in-out infinite; }
-  .pitch p { margin: 18px auto 26px; max-width: 24em; font-size: clamp(18px, 1.6vw, 29px); line-height: 1.35; color: #fff; text-shadow: 0 2px 0 rgb(9 32 52 / .75), 0 0 14px rgb(9 32 52 / .6); text-wrap: balance; }
+  /* The navy title banner from the game's menus, so the scene never shows through the words. */
+  .pitch p {
+    --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffbd23' d='M12 1.6l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 17.8l-6.4 3.6L7 14.2l-5.4-5 7.3-.9z'/%3E%3C/svg%3E");
+    width: fit-content; margin: 10px auto 22px; padding: 10px 50px 12px; border: 4px solid var(--ink); border-radius: 20px;
+    background: var(--star) left 15px center / 20px no-repeat, var(--star) right 15px center / 20px no-repeat, #324a7c;
+    box-shadow: inset 0 0 0 2px #edbd62, 0 6px 12px rgb(9 32 52 / .45);
+    color: var(--cream); font-size: clamp(18px, 1.6vw, 29px); line-height: 1.3; white-space: nowrap;
+  }
   @keyframes bob { 50% { transform: translateY(-8px) rotate(.6deg); } }
 
   /* Official store badges: same height, App Store first, artwork untouched. No shadows, filters or motion on them.
@@ -64,7 +71,7 @@
     .hero .scene img { object-position: center top; }
     .pitch { top: auto; right: 0; bottom: 0; width: 100%; padding: 70px 20px 66px; transform: none; background: linear-gradient(transparent, rgb(15 51 80 / .82) 70%); }
     .pitch h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .pitch p { margin: 0 auto 18px; font-size: 19px; }
+    .pitch p { margin: 0 auto 18px; padding: 9px 31px 11px; background-position: left 8px center, right 8px center, 0 0; background-size: 16px, 16px, auto; font-size: clamp(14px, 4.4vw, 19px); }
     .stores { --h: clamp(40px, calc((100vw - 40px) * .15), 60px); }
     .shots li:first-child { display: none; } /* It is already the big picture here. */
   }
@@ -76,14 +83,13 @@
   }
   @media (max-height: 560px) and (min-aspect-ratio: 1/1) {
     .hero { min-height: 340px; }
-    .pitch { width: min(42vw, 340px); }
-    .pitch p { margin: 8px auto 14px; font-size: 15px; }
+    .pitch { width: min(42vw, 340px); transform: translateY(-50%); }
+    .pitch p { margin: 4px auto 12px; padding: 5px 31px 7px; border-width: 3px; border-radius: 15px; background-position: left 9px center, right 9px center, 0 0; background-size: 14px, 14px, auto; font-size: clamp(12px, 2.25vw, 15px); }
     .stores { --h: clamp(40px, 6vw, 48px); }
   }
   /* Codes to scan, only on a computer with room for them. 135px is 3px per square, which keeps them sharp. */
   @media (hover: hover) and (pointer: fine) and (min-width: 1000px) and (min-height: 700px) and (min-aspect-ratio: 1/1) {
-    .pitch { width: min(42vw, 800px, calc(198svh - 900px)); transform: translateY(-50%); }
-    .pitch p { text-shadow: 0 2px 0 rgb(9 32 52 / .85), 0 0 5px rgb(9 32 52 / .9), 0 0 16px rgb(9 32 52 / .8); }
+    .pitch { width: min(42vw, 800px, calc(198svh - 940px)); transform: translateY(-50%); }
     .qr { display: block; box-sizing: content-box; width: 135px; height: 135px; margin: 20px auto 0; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 8px 18px rgb(5 20 34 / .5); }
   }
   @media (prefers-reduced-motion: reduce) { .pitch h1 img { animation: none; } }
@@ -98,7 +104,7 @@
     </picture>
     <div class="pitch">
       <h1><img src="img/logo.webp" width="978" height="493" alt="Sushi Billionaire"></h1>
-      <p>Fish, roll sushi by hand and grow a $1 billion business.</p>
+      <p>Fish, roll sushi by hand and<br>grow a $1 billion business.</p>
       <div class="stores">
         <div>
           <a href="https://apps.apple.com/app/id6849463252"><img src="img/app-store.svg" width="120" height="40" alt="Download on the App Store"></a>
